@@ -30,11 +30,15 @@ app.post("/pdf", async (req, res) => {
 
     await browser.close();
 
-    res.status(200);
-    res.setHeader("Content-Type", "application/pdf");
-    res.setHeader("Content-Length", pdf.length);
-    res.setHeader("Content-Encoding", "identity");
-    res.send(Buffer.from(pdf));
+   res.status(200);
+res.setHeader("Content-Type", "application/pdf");
+res.setHeader(
+  "Content-Disposition",
+  'attachment; filename="Google_preview.pdf"'
+);
+res.setHeader("Content-Length", pdf.length);
+res.setHeader("Content-Encoding", "identity");
+res.send(Buffer.from(pdf));
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: "pdf render failed" });
