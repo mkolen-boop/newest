@@ -1,3 +1,13 @@
+import express from "express";
+import puppeteer from "puppeteer";
+
+const app = express();
+app.use(express.json({ limit: "15mb" }));
+
+app.get("/", (req, res) => {
+  res.send("OK");
+});
+
 app.post("/pdf", async (req, res) => {
   try {
     const { html } = req.body;
@@ -29,4 +39,8 @@ app.post("/pdf", async (req, res) => {
     console.error(e);
     res.status(500).json({ error: "pdf render failed" });
   }
+});
+
+app.listen(3000, () => {
+  console.log("PDF service running on :3000");
 });
